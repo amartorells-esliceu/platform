@@ -1,0 +1,3 @@
+- Poder recollir els diamantes i que sutin un comptador amb el total d'ells
+- Fer un final
+- Sistema de vides
