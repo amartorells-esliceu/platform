@@ -42,3 +42,16 @@ func _physics_process(delta: float) -> void:
 	if global_position.y > 400.0:
 		global_position = Vector2(63, 132)
 		velocity = Vector2.ZERO
+		get_parent().perdre_vida()
+
+
+func _on_detector_diamants_body_shape_entered(_body_rid: RID, body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
+	if body is TileMapLayer:
+		var centre: Vector2i = body.local_to_map(body.to_local(global_position))
+		for x in range(-1, 2):
+			for y in range(-1, 2):
+				var coords: Vector2i = centre + Vector2i(x, y)
+				var dades: TileData = body.get_cell_tile_data(coords)
+				if dades and dades.get_custom_data("es_diamant") == true:
+					body.erase_cell(coords)
+					get_parent().sumar_diamant()

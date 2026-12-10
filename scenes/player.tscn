@@ -1,19 +1,31 @@
-[gd_scene load_steps=4 format=4 uid="uid://dve8hfghfvdfr"]
+[gd_scene format=3 uid="uid://dve8hfghfvdfr"]
 
-[ext_resource type="Texture2D" path="res://assets/Tilemap/tilemap-characters_packed.png" id="1_char"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dsvjuo65a3ou" path="res://assets/Tilemap/tilemap-characters_packed.png" id="1_char"]
+[ext_resource type="Script" uid="uid://c01bduirac7v" path="res://scripts/player.gd" id="2_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 18)
 
-[node name="Player" type="CharacterBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ggndv"]
+radius = 12.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1127394875]
 script = ExtResource("2_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1440723250]
 texture = ExtResource("1_char")
 hframes = 9
 vframes = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1674002669]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_player")
+
+[node name="DetectorDiamants" type="Area2D" parent="." unique_id=1128471813]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDiamants" unique_id=1784128670]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_ggndv")
+
+[connection signal="body_shape_entered" from="DetectorDiamants" to="." method="_on_detector_diamants_body_shape_entered"]

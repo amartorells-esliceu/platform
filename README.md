@@ -1,6 +1,6 @@
 # Platformer
 
-Petit joc de plataformes 2D fet amb **Godot 4.7**.
+Petit joc de plataformes 2D fet amb **Godot 4.7**. L'objectiu és recórrer el nivell recollint tots els diamants disponibles sense perdre les 3 vides.
 
 ## Controls
 
@@ -21,11 +21,11 @@ godot --path .
 
 ## Estructura
 
-- `scenes/main.tscn` — nivell
-- `scenes/player.tscn` — personatge
-- `scripts/main.gd` — càmera i final del nivell
-- `scripts/player.gd` — moviment i salt
-- `assets/Tilemap/` — atles de tiles i personatges
+- `scenes/main.tscn` — nivell principal i interfície (comptadors de diamants i vides)
+- `scenes/player.tscn` — escena i detector del personatge
+- `scripts/main.gd` — càmera, puntuació, sistema de vides i reinici del nivell
+- `scripts/player.gd` — moviment, salt i detecció de diamants
+- `assets/` — atles de tiles i personatges
 
 ## Crèdits
 
@@ -34,4 +34,4 @@ godot --path .
 
 ## Llicència
 
-MIT — vegeu [`LICENSE`](LICENSE).
+MIT
